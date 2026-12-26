@@ -6,83 +6,82 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Mockups</title>
+  <title>Family spaces</title>
   <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-DxfqVuqW.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-pmDG2lBl.css">
+  <script type="module" crossorigin src="./assets/index-B_czl7lF.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D7YuNJNu.css">
 </head>
 <body>
   <header>
     <div class="brand">
-      <svg viewBox="0 0 32 32" aria-hidden="true" width="30" height="30" fill="currentColor"><path d="m16 1 14 7.5L16 16 2 8.5zM2 12l12.5 6.7V31L2 24.3zm28 0v12.3L17.5 31V18.7z"/></svg>
-      Mockups
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 12.5 14 4l10 8.5V24H4z"/><path d="M11 24v-7h6v7"/></svg>
+      <span id="project"></span>
+      <select id="versions" aria-label="Version" autocomplete="off"></select>
     </div>
-    <select id="models" aria-label="Mockup" hidden></select>
-    <nav aria-label="Rooms" hidden></nav>
-    <button id="share"><svg viewBox="0 0 24 24"><path d="m10 13 4-4m-5 6 6-6m-4-3 2-2a5 5 0 0 1 7 7l-3 3m-4 4-2 2a5 5 0 0 1-7-7l3-3"/></svg><span>Copy view link</span></button>
+    <nav aria-label="Rooms"></nav>
+    <button id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13 4-4m-5 6 6-6m-4-3 2-2a5 5 0 0 1 7 7l-3 3m-4 4-2 2a5 5 0 0 1-7-7l3-3"/></svg><span>Copy <span class="roomy">view </span>link</span></button>
   </header>
   <main>
     <section id="stage" aria-label="3D model">
-      <canvas tabindex="0" aria-label="Drag or use arrow keys to rotate. Scroll or pinch to zoom."></canvas>
-      <p id="error" role="alert" hidden></p>
-      <div class="views">
-        <svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>
-        <select id="view" aria-label="Camera view">
-          <option value="home">Perspective</option><option value="front">Front</option>
-          <option value="side">Side</option><option value="top">Top</option>
-          <option value="custom" hidden>Custom view</option>
-        </select>
-        <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      <div id="angles" role="group" aria-label="Camera view">
+        <button data-mode="home">3D</button><button data-mode="floor">Full floor</button><button data-mode="top">Overhead</button>
+        <button data-mode="door">Doorway</button><button data-mode="kitchen">Kitchen</button><button data-mode="sofa">Sofa</button><button data-mode="desk">Desk</button><button data-mode="closet">Closet</button><button data-mode="low">Low view</button>
       </div>
-      <svg id="guides" aria-hidden="true"></svg>
-      <div id="angles" hidden>
-        <button data-mode="home">3D</button><button data-mode="top">Overhead</button>
-        <button data-mode="door">Doorway</button><button data-mode="sofa">Sofa</button><button data-mode="low">Low view</button><button data-mode="kitchen">Kitchen</button>
+      <div class="scene">
+        <canvas tabindex="0" aria-label="Drag or use arrow keys to move the view. Scroll or pinch to zoom."></canvas>
+        <svg id="guides" aria-hidden="true"></svg>
+        <button data-pin="nursery" hidden>Nursery</button>
+        <button data-pin="rec" hidden>Rec room</button>
+        <button data-pin="plants" hidden>Plant room</button>
+        <p id="error" role="alert" hidden></p>
+        <span class="hint">Drag to rotate</span>
+        <div class="tools">
+          <button id="minus" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+          <button id="plus" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></button>
+          <button id="reset" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.7 7"/></svg></button>
+          <button id="expand" aria-label="Expand viewer" title="Expand viewer" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+        </div>
       </div>
-      <button data-pin="nursery" hidden>Nursery</button>
-      <button data-pin="rec" hidden>Rec room</button>
-      <button data-pin="plants" hidden>Plant room</button>
-      <button id="expand" aria-label="Expand viewer" title="Expand viewer" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
-      <div class="tools">
-        <button id="minus" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-        <button id="plus" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></button>
-        <button id="reset" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.7 7"/></svg></button>
-      </div>
-      <span class="hint">Drag to rotate</span>
     </section>
     <aside>
-      <section>
+      <section id="design">
+        <p id="notice" role="status" hidden></p>
         <h1></h1>
-        <p id="dimensions" hidden></p>
-        <div id="versions" role="group" aria-label="Versions"></div>
-        <div id="choices" hidden>
-          <div id="phases" role="group" aria-label="Layout"></div>
-          <label id="desks"><input type="checkbox"> Keep both desks in the rec room</label>
-          <label id="mat" hidden><input type="checkbox"> Move mat to the freed floor space</label>
-          <label id="access" hidden><input type="checkbox"><span></span></label>
+        <p id="dimensions"></p>
+        <div id="phases" role="group" aria-label="Stage"></div>
+        <div id="layout-choice" hidden>
+          <h2 id="layout-label">Layout <span>applies to every room</span></h2>
+          <div id="layouts" role="group" aria-labelledby="layout-label"></div>
         </div>
         <p id="summary"></p>
-        <details id="assumptions" hidden>
+        <div id="choices">
+          <label id="desks"><input type="checkbox"> Keep both desks in the rec room</label>
+          <label id="mat" hidden><input type="checkbox"> Move mat to the freed floor space</label>
+          <label id="closet" hidden><input type="checkbox"> Open rec-room closet</label>
+          <label id="access" hidden><input type="checkbox"><span></span></label>
+        </div>
+        <details id="assumptions">
           <summary>Measurements &amp; assumptions</summary>
           <p id="measure"></p>
           <p>Furniture sizes and positions are estimates. Check openings, headroom and gate mounting in person.</p>
         </details>
       </section>
       <section class="review">
-        <label for="notes">Feedback</label>
-        <textarea id="notes" rows="4" placeholder="What would you keep or change?"></textarea>
-        <div id="saved" class="small"></div>
+        <h2><label for="notes">Your feedback</label></h2>
+        <p id="about"></p>
+        <textarea id="notes" rows="4" placeholder="What would you keep or change?" aria-describedby="about saved"></textarea>
+        <p id="saved" class="small"></p>
         <div id="redaction" hidden>
           <label for="clean">Check the redacted text</label>
           <textarea id="clean" rows="3" readonly></textarea>
         </div>
-        <button id="copy" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copy feedback</span></button>
-        <p class="small">Includes the version and view link. Paste into an agent chat to request a revision.</p>
+        <button id="copy" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copy feedback</span></button>
+        <p class="small">Copies your notes with a link to this view, ready to paste and send.</p>
       </section>
     </aside>
   </main>
-  <dialog>
-    <label for="manual">Select and copy this text</label>
+  <dialog aria-labelledby="manual-label">
+    <label id="manual-label" for="manual">Select and copy this text</label>
     <textarea id="manual" readonly rows="8"></textarea>
     <button id="close">Done</button>
   </dialog>
