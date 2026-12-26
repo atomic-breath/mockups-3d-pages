@@ -8,8 +8,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Mockups</title>
   <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-DMwv__oa.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BAhxmvbN.css">
+  <script type="module" crossorigin src="./assets/index-BlP7BWfF.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-pmDG2lBl.css">
 </head>
 <body>
   <header>
@@ -18,6 +18,7 @@
       Mockups
     </div>
     <select id="models" aria-label="Mockup" hidden></select>
+    <nav aria-label="Rooms" hidden></nav>
     <button id="share"><svg viewBox="0 0 24 24"><path d="m10 13 4-4m-5 6 6-6m-4-3 2-2a5 5 0 0 1 7 7l-3 3m-4 4-2 2a5 5 0 0 1-7-7l3-3"/></svg><span>Copy view link</span></button>
   </header>
   <main>
@@ -33,6 +34,14 @@
         </select>
         <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
       </div>
+      <svg id="guides" aria-hidden="true"></svg>
+      <div id="angles" hidden>
+        <button data-mode="home">3D</button><button data-mode="top">Overhead</button>
+        <button data-mode="door">Doorway</button><button data-mode="sofa">Sofa</button><button data-mode="low">Low view</button><button data-mode="kitchen">Kitchen</button>
+      </div>
+      <button data-pin="nursery" hidden>Nursery</button>
+      <button data-pin="rec" hidden>Rec room</button>
+      <button data-pin="plants" hidden>Plant room</button>
       <button id="expand" aria-label="Expand viewer" title="Expand viewer" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
       <div class="tools">
         <button id="minus" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
@@ -44,12 +53,24 @@
     <aside>
       <section>
         <h1></h1>
+        <p id="dimensions" hidden></p>
         <div id="versions" role="group" aria-label="Versions"></div>
+        <div id="choices" hidden>
+          <div id="phases" role="group" aria-label="Layout"></div>
+          <label id="desks"><input type="checkbox"> Keep both desks in the rec room</label>
+          <label id="mat" hidden><input type="checkbox"> Move mat to the freed floor space</label>
+          <label id="access" hidden><input type="checkbox"><span></span></label>
+        </div>
         <p id="summary"></p>
+        <details id="assumptions" hidden>
+          <summary>Measurements &amp; assumptions</summary>
+          <p id="measure"></p>
+          <p>Furniture sizes and positions are estimates. Check openings, headroom and gate mounting in person.</p>
+        </details>
       </section>
       <section class="review">
         <label for="notes">Feedback</label>
-        <textarea id="notes" rows="6" placeholder="What would you keep or change?"></textarea>
+        <textarea id="notes" rows="4" placeholder="What would you keep or change?"></textarea>
         <div id="saved" class="small"></div>
         <div id="redaction" hidden>
           <label for="clean">Check the redacted text</label>
